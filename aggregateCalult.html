@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Metric To BS Aggregate Calculator</title>
+  <style>
+    /* ===== Base Layout ===== */
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #e3f2fd, #ffffff);
+      font-family: "Poppins", Arial, sans-serif;
+      color: #333;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+
+    h1.title {
+      text-align: center;
+      color: #0d47a1;
+      margin-bottom: 15px;
+      font-size: 1.5rem;
+    }
+
+    /* ===== Form Styling ===== */
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background-color: #ffffff;
+      padding: 25px 30px;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      max-width: 400px;
+      box-sizing: border-box;
+    }
+
+    label {
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    input[type="number"] {
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 15px;
+      width: 100%;
+      box-sizing: border-box;
+      transition: border-color 0.3s;
+    }
+
+    input[type="number"]:focus {
+      border-color: #007BFF;
+      outline: none;
+    }
+
+    input[type="submit"] {
+      background: linear-gradient(135deg, #007BFF, #0056b3);
+      color: white;
+      border: none;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s;
+      width: 100%;
+    }
+
+    input[type="submit"]:hover {
+      background: linear-gradient(135deg, #0056b3, #004494);
+    }
+
+    /* Result inside form */
+    h2.result {
+      text-align: center;
+      color: #007BFF;
+      font-size: 1.1rem;
+      margin-top: 15px;
+      font-weight: 600;
+      background-color: #f1f8ff;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #cce5ff;
+      display: none; /* Hidden by default */
+    }
+
+    /* ===== Footer Styling ===== */
+    footer {
+      margin-top: auto;
+      width: 100%;
+      text-align: center;
+      background: linear-gradient(135deg, #007BFF, #004494);
+      color: #fff;
+      padding: 12px 0;
+      font-size: 14px;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    footer p {
+      margin: 0;
+      letter-spacing: 0.5px;
+    }
+
+    /* ===== Responsive Design ===== */
+    @media (max-width: 480px) {
+      h1.title {
+        font-size: 1.3rem;
+      }
+      form {
+        padding: 20px;
+      }
+      input[type="submit"] {
+        font-size: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h1 class="title">Metric to BS Aggregate Calculator</h1>
+
+  <form id="aggregateForm">
+    <label>Metric Obtained Marks:</label>
+    <input type="number" id="metricObtain" required>
+    <label>Metric Total Marks:</label>
+    <input type="number" id="metricTotal" required>
+
+    <label>FSC Obtained Marks:</label>
+    <input type="number" id="fscObtain" required>
+    <label>FSC Total Marks:</label>
+    <input type="number" id="fscTotal" required>
+
+    <label>B.Ed Obtained Marks:</label>
+    <input type="number" id="bedObtain" required>
+    <label>B.Ed Total Marks:</label>
+    <input type="number" id="bedTotal" required>
+
+    <label>DIT Obtained Marks:</label>
+    <input type="number" id="ditObtain" required>
+    <label>DIT Total Marks:</label>
+    <input type="number" id="ditTotal" required>
+
+    <label>M.Ed Obtained Marks:</label>
+    <input type="number" id="medObtain" required>
+    <label>M.Ed Total Marks:</label>
+    <input type="number" id="medTotal" required>
+
+    <label>BS Obtained Marks:</label>
+    <input type="number" id="bsObtain" required>
+    <label>BS Total Marks:</label>
+    <input type="number" id="bsTotal" required>
+
+    <input type="submit" value="Calculate Aggregate">
+
+    <!-- ✅ Result will show here -->
+    <h2 class="result" id="resultText"></h2>
+  </form>
+
+  <footer>
+    <p>&copy; 2025 Safdar Ejaz — Website Developer. All rights reserved.</p>
+  </footer>
+
+  <script>
+    document.getElementById('aggregateForm').addEventListener('submit', function(event) {
+      event.preventDefault();
+
+      const getValue = id => parseFloat(document.getElementById(id).value) || 0;
+
+      const metricPercentage = (getValue('metricObtain') / getValue('metricTotal')) * 20;
+      const fscPercentage = (getValue('fscObtain') / getValue('fscTotal')) * 20;
+      const bedPercentage = (getValue('bedObtain') / getValue('bedTotal')) * 5;
+      const ditPercentage = (getValue('ditObtain') / getValue('ditTotal')) * 15;
+      const medPercentage = (getValue('medObtain') / getValue('medTotal')) * 5;
+      const bsPercentage = (getValue('bsObtain') / getValue('bsTotal')) * 40;
+
+      const aggregate = (metricPercentage + fscPercentage + bedPercentage + ditPercentage + medPercentage + bsPercentage).toFixed(2);
+
+      const resultText = document.getElementById('resultText');
+      resultText.textContent = `Your Aggregate Percentage is: ${aggregate}%`;
+      resultText.style.display = 'block';
+    });
+  </script>
+
+</body>
+</html>
